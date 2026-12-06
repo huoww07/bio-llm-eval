@@ -1,0 +1,2 @@
+id,subdomain,difficulty,question,reference_answer,source
+example-001,assay_validation,2,"How should I determine the limit of detection for an amplicon-seq assay measuring CRISPR editing frequency?","Serial dilution of edited into unedited DNA; replicates per level; LoD = lowest level detected in >=95% of replicates; account for background error rate of unedited controls","EXAMPLE - replace"
