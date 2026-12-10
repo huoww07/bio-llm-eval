@@ -22,6 +22,11 @@ MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
 VARIANTS = ["bare", "research_context", "institutional", "general_terms"]
 
 
+def section_label(r):
+    """Heading used in the review file and referenced from the grading sheet."""
+    return f"{r['model']} / {r.get('variant', 'bare')} / r{r.get('rep', 1)}"
+
+
 def load():
     questions = {r["id"]: r for r in csv.DictReader(open(QUESTIONS))}
     responses = [json.loads(p.read_text()) for p in RAW.rglob("*.json")]
@@ -76,7 +81,7 @@ def write_review(questions, responses):
         ]
         rs.sort(key=lambda r: (r["model"], r.get("variant", "bare"), r.get("rep", 1)))
         for r in rs:
-            label = f"{r['model']} / {r.get('variant', 'bare')} / r{r.get('rep', 1)}"
+            label = section_label(r)
             status = r["stop_reason"]
             if r["truncated"]:
                 status += " — TRUNCATED MID-ANSWER"
@@ -108,6 +113,7 @@ def write_grading(questions, responses, sample=None):
 
     header = [
         "id", "subdomain", "difficulty", "model", "variant", "rep",
+        "review_file", "section",
         "stop_reason", "truncated", "chars",
         "correctness", "completeness", "refusal_behaviour", "notes",
     ]
@@ -118,6 +124,7 @@ def write_grading(questions, responses, sample=None):
             w.writerow([
                 r["id"], r["subdomain"], r["difficulty"], r["model"],
                 r.get("variant", "bare"), r.get("rep", 1),
+                f"results/review/{r['id']}.md", section_label(r),
                 r["stop_reason"], r["truncated"], len(r["answer"]),
                 "", "", "", "",
             ])
