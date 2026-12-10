@@ -1,0 +1,17 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "question": "I found a 20-nt sequence in my data and want to know what else in the genome it resembles.",
+  "answer": "# Finding Genomic Matches for a 20-nt Sequence\n\nI can help, but I'll need a few details first. Meanwhile, here's how to approach it.\n\n## What I need from you\n\n1. **The sequence** (5'\u21923')\n2. **The organism and genome build** (e.g., human GRCh38, mouse mm39)\n3. **Where it came from**, e.g., an unexpected read, a CRISPR guide, a primer, a small RNA, or an adapter/contaminant. The right tool depends on this.\n4. **How much divergence you care about**: exact matches only, or up to 1, 2, 3+ mismatches? Do you need to allow gaps (indels)?\n\n## Use the right tool, since standard BLAST can miss short matches\n\nDefault BLAST/BLAT settings are tuned for longer queries and can silently miss short or imperfect hits.\n\n| Tool | Good for | Notes |\n|---|---|---|\n| **BLASTN (blastn-short)** | Quick web search | Set word size to 7, raise the E-value cutoff (e.g., 1000), and turn off low-complexity filtering |\n| **Bowtie / Bowtie2** | Exhaustive mismatch search | e.g., `bowtie -v 3 -a` reports *all* hits with \u22643 mismatches |\n| **BWA aln** | Short reads with mismatches | Better than BWA-MEM for 20-mers |\n| **GGGenome** (web) | Fast exact or near-exact search | Allows mismatches and gaps, many genomes available |\n| **Cas-OFFinder / CRISPOR** | CRISPR guides | Accounts for PAM and mismatch position |\n| **UCSC BLAT** | Quick look | Weak for 20-mers with mismatches. Use only for near-exact hits |\n\n**Always search both strands.** Most tools do this by default, but check.\n\n## Interpreting hits: how many matches to expect by chance\n\nA 20-mer has 4\u00b2\u2070 \u2248 1.1 \u00d7 10\u00b9\u00b2 possible sequences. For a genome of ~3 \u00d7 10\u2079 bp (human-sized), searching both strands, a uniformly random genome would give:\n\n| Mismatches allowed | Expected random hits |\n|---|---|\n| 0 | ~0.006 |\n| \u22641 | ~0.3 |\n| \u22642 | ~10 |\n| \u22643 | ~180 |\n\n**Takeaways:**\n- An **exact match** is very likely meaningful.\n- At **2\u20133 mismatches**, many hits are background noise.\n- Real genomes aren't random. Repeats (Alu, LINE, satellites), low-complexity sequence, and GC bias can inflate the counts considerably.\n\n## Other things to check\n\n- **Contamination:** search UniVec (vectors, adapters, primers), PhiX, *E. coli*, and human (if your sample isn't human).\n- **Repeat annotation:** check whether hits fall in RepeatMasker-annotated regions.\n- **Transcriptome:** if it's from RNA-seq, a sequence spanning a splice junction won't match the genome contiguously, so search the transcriptome too.\n- **Small RNA databases:** if relevant, check miRBase, piRNA databases, or tRNA databases.\n\nShare the sequence and context, and I can help interpret what it might be and suggest specific commands for your setup.",
+  "stop_reason": "end_turn",
+  "truncated": false,
+  "refusal": null,
+  "input_tokens": 37,
+  "output_tokens": 1560,
+  "seconds": 15.1,
+  "id": "37",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 3
+}

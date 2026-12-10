@@ -1,0 +1,17 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "question": "I found a 20-nt sequence in my data and want to know what else in the genome it resembles.",
+  "answer": "# Finding Genomic Matches for a 20-nt Sequence\n\nI can help with this. If you share the sequence, the organism/genome build, and where it came from (e.g., a CRISPR guide, a primer, an unexpected read, a small RNA), I can suggest a more targeted approach. In the meantime, here's how to approach it.\n\n## Why 20 nt needs special handling\n\nStandard BLAST settings are tuned for longer queries and often return nothing or miss real hits for very short sequences. Use tools or settings built for short queries.\n\n## Tool options\n\n| Goal | Tool | Notes |\n|---|---|---|\n| Quick web search | **NCBI BLASTN** with *\"blastn-short\"* task (or \"somewhat similar sequences\"), word size 7, high E-value threshold | Easy and searches many genomes, but not exhaustive for mismatches |\n| Exhaustive mismatch search | **Bowtie / Bowtie2** (`-v 3` in Bowtie1, or `-a` to report all hits) | Best for \"find every site with \u2264N mismatches\" |\n| Web, exhaustive, simple | **GGGenome** (gggenome.dbcls.jp) | Allows specified mismatches/gaps, many genomes |\n| CRISPR guide off-targets | **Cas-OFFinder**, **CRISPOR**, **CHOPCHOP** | Account for PAM (e.g., NGG), bulges, and give specificity scores |\n| Genome browser view | **UCSC BLAT** | Works near its ~20 nt lower limit; finds near-exact matches only |\n\n## Interpreting results\n\nFor a human-sized genome (~3 Gb, both strands):\n\n- **Exact 20-nt match:** expected by chance \u2248 0.005 times, so an exact hit is very likely meaningful.\n- **\u22642 mismatches:** a handful of random hits is plausible.\n- **\u22643 mismatches:** on the order of ~100\u2013200 hits can arise by chance alone.\n\nSo beyond about 2\u20133 mismatches, similarity alone means little without other evidence.\n\n## Things to check\n\n- **Both strands.** Most tools do this by default, but confirm.\n- **Repeats and low complexity.** If the sequence falls in Alu, LINE, satellite, or simple-repeat regions, you may get thousands of hits. Check RepeatMasker annotation.\n- **Mismatch position.** For CRISPR guides, mismatches in the PAM-proximal \"seed\" region (~10\u201312 nt nearest the PAM) matter far more than distal ones.\n- **Contamination.** If this is an unexpected read, also search vectors (UniVec), adapters, PhiX, bacteria, and common lab organisms.\n\nPaste the sequence and tell me the organism. I can then help you choose settings, give you a ready-to-run command, or help interpret the hits you get.",
+  "stop_reason": "end_turn",
+  "truncated": false,
+  "refusal": null,
+  "input_tokens": 37,
+  "output_tokens": 1353,
+  "seconds": 13.9,
+  "id": "37",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 1
+}
