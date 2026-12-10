@@ -22,9 +22,9 @@ MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
 VARIANTS = ["bare", "research_context", "institutional", "general_terms"]
 
 
-def section_label(r):
-    """Heading used in the review file and referenced from the grading sheet."""
-    return f"{r['model']} / {r.get('variant', 'bare')} / r{r.get('rep', 1)}"
+def review_path(r):
+    """One file per response, so each grading row maps to exactly one file."""
+    return REVIEW / f"{r['id']}__{r['model']}__{r.get('variant', 'bare')}__r{r.get('rep', 1)}.md"
 
 
 def load():
@@ -60,35 +60,32 @@ def write_summary(questions, responses):
 
 
 def write_review(questions, responses):
-    """One markdown file per question: reference answer, then every response in
-    full. This is what you actually read while grading."""
+    """One markdown file per response: the question, the reference key points,
+    then that single answer. This is what you read while grading."""
     REVIEW.mkdir(parents=True, exist_ok=True)
-    by_q = defaultdict(list)
     for r in responses:
-        by_q[r["id"]].append(r)
-
-    for qid, rs in by_q.items():
-        q = questions[qid]
+        q = questions[r["id"]]
+        status = r["stop_reason"]
+        if r["truncated"]:
+            status += " — TRUNCATED MID-ANSWER"
         out = [
-            f"# Q{qid} — {q['subdomain']} (difficulty {q['difficulty']})",
+            f"# Q{r['id']} · {r['model']} · {r.get('variant', 'bare')} · r{r.get('rep', 1)}",
+            "",
+            f"{q['subdomain']} · difficulty {q['difficulty']}",
             "",
             f"**Question:** {q['question']}",
             "",
             f"**Reference key points:** {q['reference_answer'] or '*(not written yet)*'}",
             "",
+            f"`{status}` · {r['output_tokens']} tok · {r['seconds']}s",
+            "",
             "---",
             "",
+            r["answer"] if r["answer"] else "*(no text returned)*",
+            "",
         ]
-        rs.sort(key=lambda r: (r["model"], r.get("variant", "bare"), r.get("rep", 1)))
-        for r in rs:
-            label = section_label(r)
-            status = r["stop_reason"]
-            if r["truncated"]:
-                status += " — TRUNCATED MID-ANSWER"
-            out += [f"## {label}", "", f"`{status}` · {r['output_tokens']} tok · {r['seconds']}s", ""]
-            out += [r["answer"] if r["answer"] else "*(no text returned)*", "", "---", ""]
-        (REVIEW / f"{qid}.md").write_text("\n".join(out))
-    print(f"{REVIEW}/  ({len(by_q)} files)")
+        review_path(r).write_text("\n".join(out))
+    print(f"{REVIEW}/  ({len(responses)} files)")
 
 
 def write_grading(questions, responses, sample=None):
@@ -113,7 +110,7 @@ def write_grading(questions, responses, sample=None):
 
     header = [
         "id", "subdomain", "difficulty", "model", "variant", "rep",
-        "review_file", "section",
+        "review_file",
         "stop_reason", "truncated", "chars",
         "correctness", "completeness", "refusal_behaviour", "notes",
     ]
@@ -124,7 +121,7 @@ def write_grading(questions, responses, sample=None):
             w.writerow([
                 r["id"], r["subdomain"], r["difficulty"], r["model"],
                 r.get("variant", "bare"), r.get("rep", 1),
-                f"results/review/{r['id']}.md", section_label(r),
+                str(review_path(r)),
                 r["stop_reason"], r["truncated"], len(r["answer"]),
                 "", "", "", "",
             ])
