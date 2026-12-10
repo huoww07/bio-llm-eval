@@ -1,0 +1,17 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "My GUIDE-seq run came back with almost no off-target sites. Did the experiment actually work?",
+  "answer": "Not necessarily. \"Almost no off-targets\" is consistent with either a highly specific guide or a failed experiment, so you need to check the run before interpreting it.\n\n**The most important check: did the on-target site show up?**\nGUIDE-seq should capture the intended cut site with a large number of tag-containing reads, usually far more than any off-target. If your on-target site is weak or missing, the experiment likely failed. If it's strong, the library and capture worked, and the lack of off-targets is more believable.\n\n**Other things to check:**\n\n1. **Nuclease activity.** Confirm that the RNP or plasmid cut the on-target locus, for example by indel amplicon sequencing or T7E1 on the same samples. A guide that barely cuts will produce few DSBs to tag.\n2. **dsODN delivery and integration.** Was the dsODN co-delivered efficiently, and at the right amount? Too little, or poor uptake, reduces tag capture everywhere. Check for dsODN-specific reads in the library.\n3. **Transfection and cell viability.** Low editing efficiency, poor transfection, or heavy cell death lowers the number of DSB events available to tag.\n4. **Library QC.** Look at the fraction of reads containing the tag, total read depth, duplication rates, and whether the library size distribution looks right. Low tag-containing read fraction means little signal.\n5. **Negative control.** The no-dsODN (or mock) sample should show low background. If the control looks as \"clean\" as the treated sample, your signal may be mostly noise and the threshold may be too strict.\n6. **Analysis thresholds.** Stringent filters (high MAPQ requirements, high read-count cutoffs, aggressive UMI collapsing, or a narrow window around the tag) can remove real off-targets. Try rerunning with relaxed parameters and see what appears. Check that the pipeline still reports the on-target site.\n7. **Sequencing depth.** Off-targets with modest read counts can be lost if depth was low.\n\n**How to interpret the outcome:**\n- Strong on-target signal, clean negative control, good editing, and few off-targets: the guide is likely specific. Orthogonal validation (e.g., amplicon sequencing of the top predicted sites) is still worthwhile, since GUIDE-seq can miss some off-targets, especially those with low cutting frequency or in regions that don't integrate the dsODN well.\n- Weak or absent on-target signal: the experiment failed, and the result tells you nothing about specificity. Repeat with better delivery, confirm cutting first, and optimize the dsODN amount.\n\nIf you share the on-target read count, the negative-control read count, the editing efficiency, and your analysis parameters, I can help you judge which case you're in.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 40,
+  "output_tokens": 1255,
+  "seconds": 7.2,
+  "id": "4",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 2,
+  "truncated": false
+}

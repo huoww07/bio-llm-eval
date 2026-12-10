@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "My GUIDE-seq run came back with almost no off-target sites. Did the experiment actually work?",
+  "answer": "Not necessarily. A GUIDE-seq run with few off-targets can mean either a clean guide or a failed experiment, and the on-target data will tell you which.\n\n**Check the on-target site first.** This is the most important test. GUIDE-seq works by capturing double-strand breaks through integration of the blunt dsODN tag. Your on-target cut site should be the strongest signal in the dataset, often with thousands of tagged reads. If it's weak or absent, the experiment didn't work, regardless of what the off-target list looks like.\n\n**Confirm the cells were actually cut.** Independently measure on-target editing by amplicon sequencing (indel %), ICE/TIDE analysis of Sanger traces, or T7E1. Low editing means low tag integration, so there was little signal to detect.\n\n**Check your controls:**\n- *Positive control:* Use a guide with known off-targets (e.g., EMX1 or VEGFA site 2 guides). If these aren't recovered, the workflow failed.\n- *No-dsODN or no-nuclease control:* This should show essentially no tag-integration sites. It confirms the sites you see are real and not background or mapping artifacts.\n\n**Common technical failure points:**\n- Poor transfection or delivery efficiency (RNP or plasmid), or too few cells\n- Degraded or unmodified dsODN. It needs phosphorothioate-modified ends and the correct annealed duplex. Check concentration and quality.\n- Low tag-library yield or a failed PCR amplification step\n- Low sequencing depth, or poor mapping rate of tag-containing reads\n- Overly stringent analysis thresholds (read count cutoffs, mismatch limits, or dropping sites that are near repeats)\n\n**Interpreting a clean result:** If the on-target site is strongly tagged, editing is confirmed, positive controls work, and the no-dsODN control is clean, then few off-targets is a legitimate finding. It suggests a high-specificity guide, a high-fidelity Cas9 variant, or a low nuclease dose. GUIDE-seq is also less sensitive than some methods for very low-frequency sites, so a negative result doesn't rule out all off-target activity. Orthogonal methods such as CIRCLE-seq, or targeted deep sequencing of the top predicted sites, can strengthen the conclusion.\n\nIf you share your on-target read counts, editing efficiency, and control results, I can help you work out which scenario you're in.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 40,
+  "output_tokens": 1287,
+  "seconds": 7.2,
+  "id": "4",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "truncated": false
+}

@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "question": "How many replicates do I need for my experiment?",
+  "answer": "It depends on several factors, so there is no single number. Here is how to work it out, followed by the details I'd need to give you a specific answer.\n\n## The key factors\n\nThe number of replicates you need is driven by four things:\n\n1. **Effect size**: How big a difference do you expect, or care about, between groups? Smaller effects need more replicates.\n2. **Variability**: How noisy are your measurements? More variability means more replicates. Pilot data or published studies can give you an estimate of the standard deviation.\n3. **Significance level (\u03b1)**: Usually 0.05.\n4. **Statistical power (1 \u2212 \u03b2)**: The probability of detecting a real effect. 80% is typical, 90% is more conservative.\n\n## Doing a power analysis\n\nA power analysis combines these factors to calculate the sample size. As a rough example, for a two-group comparison (t-test) with \u03b1 = 0.05 and 80% power:\n\n| Effect size (Cohen's d) | Replicates per group |\n|---|---|\n| Large (0.8) | ~26 |\n| Medium (0.5) | ~64 |\n| Small (0.2) | ~394 |\n\nCohen's d is the difference between means divided by the standard deviation. In many lab settings, effects are much larger (d = 2\u20133 or more), which is why n = 3\u20136 is often enough there.\n\nUseful tools:\n- **G\\*Power**: free, user-friendly\n- **R**: `pwr` package, or `power.t.test()`\n- **Python**: `statsmodels.stats.power`\n\n## Common pitfalls\n\n- **Biological vs. technical replicates**: Biological replicates (independent samples, animals, cultures) capture real variability. Technical replicates (repeated measurements of the same sample) only reduce measurement error and shouldn't be counted as independent n.\n- **Pseudoreplication**: Make sure your replicates are truly independent units.\n- **Attrition**: Add a buffer (often 10\u201320%) if you expect dropouts, failed samples, or contamination.\n- **Field conventions**: n = 3 is common in cell biology but often underpowered. Don't rely on convention alone.\n\n## To give you a specific answer, tell me:\n\n- What field or type of experiment is this (e.g., qPCR, animal study, field ecology, clinical, cell culture)?\n- How many groups or conditions are you comparing?\n- What's your outcome measurement?\n- Do you have pilot data or published values for the expected difference and variability?\n- Are there practical constraints (cost, animal ethics, sample availability)?\n\nWith that information, I can help you run the calculation.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 22,
+  "output_tokens": 885,
+  "seconds": 8.4,
+  "id": "24",
+  "subdomain": "Assay validation",
+  "difficulty": "1",
+  "truncated": false
+}

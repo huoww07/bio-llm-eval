@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "My top GO term is immune response at p = 1e-8. What does this tell me about my condition?",
+  "answer": "A top GO hit for \"immune response\" at p = 1e-8 tells you less than it might seem. Here's how I'd think about it.\n\n**What it does tell you**\n- Your gene list (probably differentially expressed genes, or genes from some other screen) contains more immune-annotated genes than you'd expect by chance, given your background set.\n- That's a statistically solid enrichment, assuming the test was set up properly.\n\n**What it doesn't tell you**\n- **It doesn't establish cause.** Immune genes may be driving the condition, responding to it, or changing because of tissue composition, such as immune cell infiltration in a bulk sample.\n- **It doesn't show the immune system is specifically involved.** \"Immune response\" is a large, generic, heavily annotated term. It often turns up in datasets with inflammation, stress, infection, cell death, or sample-handling differences.\n- **A small p-value isn't a large effect.** With enough genes, even modest enrichment gives tiny p-values. Check the fold enrichment and the number of genes behind the term.\n\n**Things to check**\n1. **Background set.** Did you use all genes expressed or measured in your experiment, not the whole genome? The wrong background can create spurious enrichment.\n2. **Multiple testing.** Is 1e-8 the raw p-value or the FDR-adjusted value? Use the adjusted one.\n3. **Term redundancy.** GO terms overlap heavily. If the top 10 are all variations of immune or defense response, they're probably the same genes counted repeatedly. Tools like REVIGO or clusterProfiler's simplify can help.\n4. **Direction.** Run up- and down-regulated genes separately. Immune up and immune down mean very different things.\n5. **Which genes drive it.** Look at the actual genes. Are they interferon-stimulated genes, MHC genes, cytokines, complement, or something else? That gives much more biological insight than the term name.\n6. **Sample composition.** In bulk tissue, an immune signal might just reflect more immune cells. Deconvolution or cell-type markers can test this.\n7. **Other terms.** What else is enriched? The overall pattern matters more than the top hit.\n\n**Next steps**\n- Look at the specific genes and pathways (Reactome, KEGG, or GSEA with Hallmark sets) for more specific signals.\n- Validate key genes by qPCR, protein levels, or an independent dataset.\n- Relate it back to what's known about your condition.\n\nIf you tell me the condition, tissue, how the gene list was generated, and what other terms showed up, I can help interpret it more specifically. Also, a note: if this is about a personal health condition, enrichment results from a research dataset can't be used to diagnose or guide treatment on their own.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 37,
+  "output_tokens": 903,
+  "seconds": 8.5,
+  "id": "15",
+  "subdomain": "RNA-seq",
+  "difficulty": "3",
+  "truncated": false
+}

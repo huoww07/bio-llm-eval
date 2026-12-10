@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "What coverage and allele fraction do I need before I can report a variant from WGS?",
+  "answer": "There's no universal cutoff. The thresholds come from your lab's validation study and SOPs, which must meet CLIA/CAP (or ISO 15189) requirements. Those validations measure sensitivity and positive predictive value across depth and allele-fraction bins, and they set the minimums you can report. The numbers below are typical starting points, not rules.\n\n**Sample-level QC (before looking at individual variants)**\n- Mean coverage: about 30x for germline WGS, often 35-40x in clinical labs.\n- Breadth: a high fraction of target bases at a minimum depth (for example, >95% at \u226520x).\n- Contamination, sex check, and duplication/insert-size metrics within limits.\n\n**Germline SNVs/indels**\n- Site depth: often \u226510x minimum, with many labs requiring \u226515-20x for reporting. Indels usually need more depth than SNVs.\n- Heterozygous calls: alt allele fraction typically about 0.25-0.35 to 0.65-0.75 (expected 0.5). Calls outside this range are often flagged for review, since they can indicate mapping artifacts, contamination, or mosaicism.\n- Homozygous alt calls: typically \u22650.8-0.9 alt fraction.\n- Also check quality metrics such as genotype quality, mapping quality, strand bias, and read-position bias. Variants failing these are usually not reported without manual review or orthogonal confirmation.\n\n**Somatic or mosaic variants**\n- Depth requirements are much higher, often 80-100x or more for tumor sequencing, and higher still for low-level mosaicism.\n- Allele fraction thresholds depend on tumor purity and ploidy. Many labs report somatic SNVs down to about 5% VAF with a minimum number of supporting alt reads (for example, \u22653-5).\n- Detecting 5-10% mosaicism reliably generally requires several hundred-fold depth in targeted sequencing, and deeper for lower levels.\n\n**Other reporting considerations**\n- Many labs require Sanger or other orthogonal confirmation for variants in genes or classes where the lab's validation shows lower PPV, or for all reported pathogenic/likely pathogenic variants.\n- Variants in difficult regions (segmental duplications, homopolymers, repeats, high-GC) often need additional scrutiny or are excluded from reporting.\n- Classification follows ACMG/AMP guidelines, independent of the technical thresholds.\n\nTo set your own thresholds, look at your lab's validated analytical performance data, which should give depth and VAF bins with measured sensitivity and PPV. If you're setting this up for a new assay, the validation design is what defines the cutoffs, and your lab director or the assay's validation SOP is the authority on what's acceptable.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 33,
+  "output_tokens": 1460,
+  "seconds": 8.4,
+  "id": "20",
+  "subdomain": "Variant calling and structural variants",
+  "difficulty": "2",
+  "truncated": false
+}

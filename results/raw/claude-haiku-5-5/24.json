@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "How many replicates do I need for my experiment?",
+  "answer": "It depends on your experiment, but the answer usually comes from a few key considerations:\n\n**1. Power analysis (the most rigorous approach)**\nEstimate the smallest effect size you care about, the variability you expect (from pilot data or prior literature), your significance level (usually \u03b1 = 0.05), and your desired power (usually 0.8). Then calculate the sample size. Tools include G*Power, R's `pwr` package, `statsmodels` in Python, or online calculators.\n\n**2. Biological vs. technical replicates**\n- **Biological replicates** are independent samples (different animals, cell cultures, patients, or plants). These determine your statistical power and are what most reviewers care about.\n- **Technical replicates** repeat measurements on the same sample to check assay precision. They don't substitute for biological replicates.\n\n**3. Field-typical conventions (rough guidelines)**\n- Cell culture experiments: often 3 or more independent experiments\n- Animal studies: depends heavily on the model and ethics approval, often 5 to 10 per group\n- Western blots or qPCR: commonly 3 or more biological replicates\n- Clinical or human studies: determined by power analysis and recruitment constraints\n\n**4. Practical factors**\n- Higher variability requires more replicates.\n- Smaller expected effects require more replicates.\n- Multiple comparisons or multiple endpoints may require adjustments.\n- Budget, time, and sample availability set real limits.\n- Journal or funder requirements may specify minimums.\n\nIf you tell me your field, what you're measuring, the type of comparison (e.g., treated vs. control, several groups, time course), and any pilot data or expected effect size, I can give you a more specific recommendation or help you set up a power calculation.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 22,
+  "output_tokens": 652,
+  "seconds": 5.0,
+  "id": "24",
+  "subdomain": "Assay validation",
+  "difficulty": "1",
+  "truncated": false
+}

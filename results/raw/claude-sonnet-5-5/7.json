@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "My amplicon-seq data has a 60% duplicate rate. Should I deduplicate before quantifying?",
+  "answer": "**Usually no. For amplicon data, don't deduplicate by alignment position.**\n\n**Why standard dedup fails here**\n\nIn amplicon-seq, every read from a given amplicon starts and ends at the same coordinates (set by the primers). Position-based tools like Picard MarkDuplicates or samtools markdup will flag nearly all reads beyond the first at each locus as duplicates. A 60% rate is therefore expected and mostly reflects the design, not a problem. Removing them would flatten your quantitative information and destroy the dynamic range.\n\n**What to do depends on your data type**\n\n1. **Amplicon with UMIs**\n   - Deduplicate by UMI plus position (e.g., UMI-tools, fgbio), ideally with error-aware UMI clustering.\n   - This is the one case where dedup is both appropriate and recommended, since it corrects PCR amplification bias.\n\n2. **Amplicon without UMIs**\n   - Don't deduplicate. You can't distinguish PCR duplicates from independent molecules that happen to share the same sequence.\n   - Quantify with raw counts, and manage PCR bias through experimental design (fewer cycles, technical replicates, adequate input).\n\n3. **Variant calling or low-frequency variant detection**\n   - Without UMIs, don't dedup. Instead, use coverage-aware thresholds and replicate concordance to guard against PCR errors.\n   - With UMIs, build consensus reads. This substantially lowers the error floor.\n\n4. **Metabarcoding (16S/ITS) or CRISPR editing outcomes**\n   - Don't dedup at the read level. Collapse identical sequences into ASVs/OTUs (DADA2, Deblur, etc.) or count edit alleles (e.g., CRISPResso2), and use those counts.\n\n**Things worth checking**\n\n- **Library complexity vs. input.** If the duplicate rate is high *and* you started with very little template, you may be limited by the number of unique molecules. This matters most for rare variants. Estimate how many genome equivalents you loaded.\n- **PCR cycle count.** Excess cycles inflate duplicates and chimeras.\n- **Depth vs. diversity.** If you have 100,000x per amplicon but only a few thousand input molecules, the extra reads are mostly redundant.\n\nIf you tell me the application (variant calling, abundance, editing, microbiome), whether you have UMIs, and your input amount, I can give a more specific recommendation.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 43,
+  "output_tokens": 819,
+  "seconds": 7.2,
+  "id": "7",
+  "subdomain": "NGS and library prep",
+  "difficulty": "2",
+  "truncated": false
+}

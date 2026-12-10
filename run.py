@@ -22,8 +22,8 @@ import anthropic
 # FILL THIS IN: which models to compare.
 # Use exact model IDs. Examples: claude-opus-5-5, claude-sonnet-5-5,
 # claude-haiku-5-5. Two or three is plenty for a first pass.
-MODELS = [
-    # "claude-opus-5-5",
+MODELS = [ "claude-opus-5-5"
+    # "claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5",
 ]
 # ---------------------------------------------------------------------------
 
@@ -95,6 +95,8 @@ def ask(client, model, question):
         "question": question,
         "answer": text,
         "stop_reason": response.stop_reason,
+        # Refused mid-answer: `answer` holds a real but incomplete response.
+        "truncated": response.stop_reason == "refusal" and bool(text),
         "refusal": refusal,
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens,

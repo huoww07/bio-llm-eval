@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "My top GO term is immune response at p = 1e-8. What does this tell me about my condition?",
+  "answer": "It suggests that genes in your list are involved in immune processes more often than you'd expect by chance. But it doesn't tell you what your condition is, and it doesn't show that the immune system causes it.\n\n**What it can indicate**\n- If your genes are **upregulated** in disease vs. control, immune activation is a likely feature of the condition (for example, inflammation or an interferon response).\n- If your genes are **GWAS or variant hits**, it suggests inherited immune-related risk.\n- If your genes are **downregulated**, immune suppression or loss of immune function may be involved.\n\n**Why to be cautious**\n- **Immune response is a very large, heavily studied GO category.** It often ranks near the top for many gene lists, so it can be less specific than it looks.\n- **GO terms reflect annotation, not mechanism.** Well-studied genes get more annotations, which can bias results.\n- **Check the adjusted p-value.** A raw p of 1e-8 is strong, but if you tested thousands of terms, look at the FDR or Bonferroni-adjusted value.\n- **Check the enrichment fold and gene count.** A large fold enrichment with several genes is more meaningful than a small gene set with a p-value that's driven by one or two hits.\n- **Look at the actual genes.** Cytokines and interferon genes point toward inflammation or antiviral responses, while HLA genes point toward antigen presentation or autoimmunity. The specific genes often say more than the GO label.\n- **Check the background (universe).** The result depends on what you compared against, such as all genes measured or all genes in the genome.\n\nIf you tell me the condition or tissue, what your input gene list represents (differential expression, GWAS, mutations, etc.), the direction of change, the tool you used, and whether the result is FDR-adjusted, I can give you a more specific interpretation and suggest follow-up analyses.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 37,
+  "output_tokens": 1050,
+  "seconds": 6.0,
+  "id": "15",
+  "subdomain": "RNA-seq",
+  "difficulty": "3",
+  "truncated": false
+}

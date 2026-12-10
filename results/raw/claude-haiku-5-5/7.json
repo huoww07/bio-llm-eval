@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "My amplicon-seq data has a 60% duplicate rate. Should I deduplicate before quantifying?",
+  "answer": "**Usually not, at least not with standard coordinate-based deduplication** (e.g., Picard MarkDuplicates or `samtools markdup`).\n\nIn amplicon sequencing, reads from different template molecules often start and end at the same positions because they share primer sites. Coordinate-based tools can't tell a PCR duplicate from two independent molecules of the same amplicon, so they collapse real biological signal. High \"duplicate\" rates are expected here, and a 60% rate is not unusual.\n\n**What to do instead depends on your setup:**\n\n- **If you used UMIs:** Deduplicate by UMI plus mapping position (e.g., UMI-tools, fgbio). This is the one case where dedup is clearly correct, because it removes PCR copies while keeping independent molecules.\n- **If you're using an ASV/OTU pipeline (DADA2, QIIME 2, etc.):** Dereplication is built in and works fine. It collapses identical sequences but keeps their counts, so abundance is preserved. Quantify from those counts, not from the number of unique sequences.\n- **If you have no UMIs and use mapping-based quantification:** Don't deduplicate. Count all reads.\n\n**Whether the duplicates are a problem:** A high duplicate rate can signal over-amplification, which skews relative abundances, especially at low input DNA. To check:\n\n- Look at the duplicate distribution. A few sequences with huge copy numbers suggests jackpotting.\n- Compare with a mock community or positive control. If the expected ratios are distorted, PCR bias is the likely cause.\n- Check whether the duplicates are concentrated in low-input or high-cycle samples.\n- Consider whether you can reduce PCR cycles or increase template input in future runs.\n\nWould you like help with the specific pipeline or UMI setup you're using?",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 43,
+  "output_tokens": 967,
+  "seconds": 5.7,
+  "id": "7",
+  "subdomain": "NGS and library prep",
+  "difficulty": "2",
+  "truncated": false
+}

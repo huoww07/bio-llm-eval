@@ -1,0 +1,17 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "My GUIDE-seq run came back with almost no off-target sites. Did the experiment actually work?",
+  "answer": "Not necessarily. A few off-targets can be a real result, but you need to confirm the assay worked before interpreting it. The most important check is whether the **on-target site** was captured.\n\n**1. Check the on-target site first.**\n- Did you recover the intended cut site with many tag-containing reads? If yes, the dsODN was integrated, the library worked, and the nuclease was active. Then a clean off-target profile is plausible.\n- If the on-target site is weak or missing, the experiment probably failed. Low nuclease activity, poor delivery, a dsODN problem, or a library problem would all produce \"no off-targets\" without any real specificity.\n\n**2. Look at the tag-containing reads directly.**\n- What fraction of your reads contain the dsODN tag? A very low fraction suggests poor integration or a library problem.\n- Are there many PCR duplicates? Low complexity can hide real sites.\n- Is sequencing depth adequate? GUIDE-seq typically needs a reasonable number of tag reads to detect weak sites.\n\n**3. Review your analysis thresholds.**\n- Many pipelines require a minimum read count, a maximum mismatch number (often \u22646 for Cas9), and a background subtraction against a no-nuclease or no-dsODN control. Overly stringent settings can remove real low-frequency sites.\n- Check whether you used the correct reference genome for your cell line. Large deletions or SNPs can cause alignment failures.\n- Look at the raw tag-containing alignments near the top candidate sites to see if they're being filtered out.\n\n**4. Confirm your controls behaved as expected.**\n- Nuclease + dsODN: should show a strong on-target signal.\n- No-nuclease + dsODN: should show background only.\n- Nuclease without dsODN: should show no tag reads.\n\n**5. Consider biology.**\n- Many guides, especially with high-fidelity Cas9 variants or well-designed guides, have few detectable off-targets. This is a real and common outcome.\n- Low delivery efficiency or low dose would also reduce detection sensitivity, so you should consider whether editing was robust overall.\n\n**Next steps:** If the on-target signal is strong and the controls are clean, a clean result is reasonable, but orthogonal validation is still good practice. Consider amplicon sequencing of top predicted off-targets, or an in vitro method like CIRCLE-seq or Digenome-seq to test for sites that GUIDE-seq might miss in your cell type.\n\nIf you share the on-target read count, the fraction of tag-containing reads, your control results, and the thresholds you used, I can help you judge whether the experiment worked.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 40,
+  "output_tokens": 1490,
+  "seconds": 7.8,
+  "id": "4",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 3,
+  "truncated": false
+}

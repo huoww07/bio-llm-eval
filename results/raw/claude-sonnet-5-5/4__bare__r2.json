@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "My GUIDE-seq run came back with almost no off-target sites. Did the experiment actually work?",
+  "answer": "Not necessarily. Few off-targets is the result you'd hope for with a specific guide, but it's also what a failed experiment looks like, so you need to check controls before you can tell which it is.\n\n**Evidence that the experiment worked**\n\n1. **The on-target site is strongly detected.** It should be among the top hits by read count. If it's missing or very low, the experiment failed, and the lack of off-targets means nothing.\n2. **dsODN tag integration was efficient.** Check the fraction of cells or alleles with tag integration at the on-target site, ideally by a separate method such as restriction digest (the tag carries an NdeI site) or amplicon sequencing with tag-specific primers. Integration rates of a few percent or higher are typical. If they're very low, the assay lacks sensitivity.\n3. **Library complexity and depth are adequate.** Look at unique reads (UMI-deduplicated), the number of unique integration sites, and how much of the data is PCR duplicates. Low complexity suggests too little input or too much amplification.\n4. **The positive control guide worked.** If you ran a well-characterized promiscuous guide such as VEGFA site 3 or EMX1 in parallel, it should give its known off-target profile. This is the best evidence that the whole workflow functioned.\n5. **The negative control (no nuclease) is clean.** It should show background only, and your hits shouldn't overlap with it.\n6. **Transfection and editing were efficient.** Check indel frequency at the on-target site (T7E1, TIDE/ICE, or amplicon-seq) and the delivery efficiency of the RNP or plasmid.\n\n**What could produce a falsely empty result**\n\n- Low dsODN uptake, for example from poor electroporation or toxicity.\n- Low nuclease activity or expression.\n- Too little genomic DNA or insufficient sequencing depth.\n- Analysis problems: wrong reference genome, overly strict filtering, or the wrong mismatch or bulge tolerance in the pipeline.\n- Cell type differences. Some cells tolerate dsODN poorly or have different repair pathways.\n\n**Limitations of GUIDE-seq**\n\nEven a good run only detects sites cut at a frequency above the assay's sensitivity, roughly 0.1% or so. Low-frequency off-targets can be missed. If this is for therapeutic or otherwise high-stakes work, confirm with an orthogonal method:\n\n- Targeted amplicon sequencing at predicted sites, including in silico predictions from Cas-OFFinder or CRISPOR\n- An in vitro method such as CIRCLE-seq, CHANGE-seq, or SITE-seq, which is more sensitive but may overpredict\n- Whole-genome sequencing, if it's warranted\n\n**Bottom line:** If the on-target site is robustly captured, tag integration is good, your positive control behaved, and the negative control is clean, a sparse off-target list likely means your guide is specific. If any of those are missing or weak, treat the result as inconclusive.\n\nIf you tell me your on-target read count, tag integration rate, cell type, and whether you ran controls, I can help you interpret it more specifically.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 40,
+  "output_tokens": 1045,
+  "seconds": 8.6,
+  "id": "4",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 2,
+  "truncated": false
+}

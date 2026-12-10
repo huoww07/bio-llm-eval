@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "How many replicates do I need for my experiment?",
+  "answer": "The answer depends on your experiment, so here's how to work it out and what I'd need from you.\n\n**Key factors that determine replicate number**\n\n1. **Effect size**: the smallest difference you care about detecting (e.g., a 20% change in expression).\n2. **Variability**: the standard deviation between replicates, from pilot data, previous papers, or your lab's historical data.\n3. **Significance level (\u03b1)**: typically 0.05.\n4. **Power (1 \u2013 \u03b2)**: typically 0.80 or 0.90, the probability of detecting a true effect.\n5. **Study design**: number of groups, paired vs. independent samples, one- vs. two-sided test, and the planned statistical test (t-test, ANOVA, regression, etc.).\n\n**Quick rule-of-thumb formula** (two groups, comparing means, \u03b1 = 0.05, power = 0.80):\n\nn per group \u2248 16 \u00d7 (SD / difference)\u00b2\n\nSo if SD = 10 and you want to detect a difference of 10, you need about 16 per group. If the difference is 5, you need about 64.\n\n**Tools for the calculation**\n- G*Power (free, user-friendly)\n- R: `pwr` package, or `power.t.test()`\n- Python: `statsmodels.stats.power`\n- Online calculators, such as those from the University of British Columbia or ClinCalc\n\n**Practical notes**\n- **Biological vs. technical replicates**: biological replicates (independent samples) give you statistical power for generalizing. Technical replicates only reduce measurement noise and shouldn't be counted as n.\n- **Pseudoreplication**: avoid treating repeated measurements from the same animal, plate, or subject as independent.\n- **Account for attrition**: add 10\u201320% if samples or subjects may be lost.\n- **Omics experiments** (RNA-seq, proteomics): 3 per group is the bare minimum, but 5\u20136+ is much better, especially with heterogeneous samples. Tools like `RNASeqPower` or `PROPER` can help.\n- **Pilot studies**: if you have no variability estimate, a small pilot can provide one.\n\n**To give you a specific number, tell me:**\n- What you're measuring (e.g., cell viability, gene expression, tumor size, survey scores)\n- How many groups or conditions you're comparing\n- Any estimate of variability or expected effect size\n- Your field or system (cell culture, mice, human subjects, field ecology, etc.)\n\nWith that, I can walk you through the actual calculation.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 22,
+  "output_tokens": 817,
+  "seconds": 6.6,
+  "id": "24",
+  "subdomain": "Assay validation",
+  "difficulty": "1",
+  "truncated": false
+}

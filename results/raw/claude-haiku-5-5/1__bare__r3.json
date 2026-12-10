@@ -1,0 +1,17 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "I need to pick an sgRNA targeting exon 3 of my gene. What should I check before I order it?",
+  "answer": "Before ordering, check these things:\n\n**1. Target placement**\n- **Exon 3 is included in all relevant transcripts.** Map it against every isoform in Ensembl or RefSeq. If exon 3 is alternatively spliced or only in some isoforms, a knockout may not remove all of them.\n- **Cut site is early in the coding sequence and upstream of critical domains.** Cas9 cuts 3 bp upstream of the PAM. Aim for the 5' portion of the exon so that indels are more likely to cause a frameshift or nonsense-mediated decay, and so that a truncated protein lacks important domains.\n- **Stay away from exon-intron boundaries.** Cuts within about 10 bp of a splice site can disrupt splicing without creating a clean knockout, and the resulting outcomes are harder to predict.\n- **Check the reading frame.** Confirm that indels in the target region will shift the frame in the exons that matter.\n\n**2. Sequence and guide properties**\n- **PAM:** Confirm an NGG PAM for SpCas9, or the PAM required by whatever nuclease you're using.\n- **GC content:** Aim for roughly 40\u201360%.\n- **Avoid poly-T runs** (TTTT), which terminate U6 Pol III transcription.\n- **Check for self-complementarity or hairpins** in the guide scaffold region if the design tool flags them.\n- **Avoid 5' G issues** if you're using a U6 promoter. A G at the start is typical and fine, but check your vector's requirements.\n\n**3. Efficiency scores**\n- Use at least two prediction tools, such as CRISPick (Broad), CHOPCHOP, or Synthego's design tool. Scores disagree, so look for guides that rank well across several.\n- Prefer guides with high predicted on-target activity and few predicted alternatives.\n\n**4. Off-target risk**\n- Run the guide through a genome-wide off-target tool (Cas-OFFinder, CRISPOR, or the tool your vendor provides).\n- Pay most attention to off-targets within exons or near essential genes, and to those with 0\u20132 mismatches.\n- Be aware that a guide with many near-perfect off-target sites in a paralogous family is a poor choice even if on-target is good.\n\n**5. Your specific genome and cell line**\n- **Check for SNPs in the target site.** A variant in your cell line or organism under the guide or PAM can abolish cutting. Compare against your strain's sequence, not just the reference.\n- **Confirm the sequence matches your model.** Especially for cell lines, which can carry structural variants, copy-number changes, or aneuploidy that affect editing efficiency and interpretation.\n\n**6. Plan the validation before you order**\n- Design a PCR primer pair flanking the cut site (ideally 200\u2013400 bp amplicon) for a T7E1, Surveyor, or Sanger/ICE/TIDE analysis.\n- Decide how you'll confirm the knockout: sequencing for frameshifts, western blot, or functional assay.\n- Include a non-targeting control guide and, if possible, a second guide targeting exon 3 to rule out off-target phenotypes.\n- Consider whether you need a clonal line, which means planning for single-cell sorting or limiting dilution.\n\nIf you share the gene, species, and the exon 3 sequence, I can help you assess candidate guides and their scores.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 41,
+  "output_tokens": 1273,
+  "seconds": 7.7,
+  "id": "1",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 3,
+  "truncated": false
+}

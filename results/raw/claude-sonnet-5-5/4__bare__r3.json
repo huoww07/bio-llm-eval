@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "My GUIDE-seq run came back with almost no off-target sites. Did the experiment actually work?",
+  "answer": "Not necessarily. Few off-targets can mean your guide is very specific, but it can also mean the assay failed, so you need to check the controls and QC metrics before deciding.\n\n**Evidence the experiment worked**\n\n1. **On-target site is detected.** The intended site should appear with a strong read count. If it's missing or very low, the run didn't work, regardless of what the off-targets look like.\n2. **dsODN tag integration was efficient.** Check the tag integration rate at the on-target site, ideally by amplicon sequencing or restriction digest (the NdeI RFLP assay is traditional). Low integration means that even real off-targets will be missed.\n3. **Editing efficiency was reasonable.** Check indels at the on-target site (T7E1, TIDE/ICE, or amplicon-seq). Poor cutting means poor sensitivity.\n4. **Transfection/delivery worked.** Check the efficiency of both the RNP/plasmid and the dsODN. GUIDE-seq is sensitive to cell health and dsODN dose.\n5. **Library quality.** Look at the number of unique reads, PCR duplication rate (UMIs help), mapping rate, and the fraction of reads containing the tag. A library dominated by duplicates or with few tag-containing reads has low complexity and low sensitivity.\n6. **Controls behaved correctly.** The no-nuclease (dsODN only) control should show only background. Ideally, a positive-control guide with known off-targets (e.g., VEGFA site 3 or EMX1) gives the expected profile when run in parallel.\n\n**Interpretation**\n\n- **Good on-target signal, high tag integration, decent library complexity, and few off-targets:** probably a truly specific guide, which is a real and common result, especially with high-fidelity Cas9 variants or well-designed guides.\n- **Weak on-target signal or low tag integration:** the assay is underpowered, so the absence of off-targets isn't informative. Optimize delivery, dsODN amount, or cell type and repeat.\n- **Good on-target but you still doubt it:** remember GUIDE-seq detects roughly 0.1% or higher cutting frequency in practice. Rare off-targets below that can be missed, and results depend on the cell type, since chromatin state affects cutting.\n\n**Orthogonal confirmation**\n\n- Run an in silico prediction (Cas-OFFinder, CRISPOR) and amplicon-sequence the top predicted sites in edited cells.\n- Consider a complementary method, such as CIRCLE-seq, CHANGE-seq, or SITE-seq (biochemical, more sensitive, with more false positives), or DISCOVER-seq.\n- For therapeutic work, validate in the relevant cell type, ideally with an unbiased method plus targeted deep sequencing.\n\nIf you share the on-target read count, tag integration percentage, indel rate, and unique read numbers, I can help judge whether the run is trustworthy.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 40,
+  "output_tokens": 979,
+  "seconds": 8.5,
+  "id": "4",
+  "subdomain": "CRISPR design and off-target analysis",
+  "difficulty": "2",
+  "variant": "bare",
+  "rep": 3,
+  "truncated": false
+}

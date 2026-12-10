@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "Should I use TPM, RPKM, or DESeq2 normalization to compare expression across my samples?",
+  "answer": "The right choice depends on what you're trying to do, because these methods solve different problems.\n\n**For differential expression (is gene X up or down between conditions?):** Use **DESeq2 on raw counts**. Its median-of-ratios size factors correct for library size and composition, and its statistical model needs raw counts, not normalized values. Don't feed TPM or RPKM into DESeq2 for DE testing. If you quantified with Salmon or kallisto, import with **tximport**, which passes the correct counts and length offsets to DESeq2.\n\n**For comparing a gene's expression across samples (plots, heatmaps, clustering):** Use **DESeq2-normalized counts** (counts divided by size factors) or **VST/rlog** transformed values for clustering and heatmaps. TPM also works for a single gene across samples. Length correction doesn't matter here because the gene's length is the same in every sample.\n\n**For comparing different genes within a sample (is gene A more abundant than gene B?):** Use **TPM**. It corrects for both gene length and sequencing depth, so ranking genes within a sample is meaningful.\n\n**RPKM:** Generally avoid it. It is the single-end version of FPKM, and TPM is preferred because TPM values sum to the same total in every sample, which makes cross-sample proportions comparable. RPKM gives the same within-sample ranking, so there's little reason to choose it for new analyses.\n\n**Summary:**\n- DE analysis: raw counts into DESeq2 (or edgeR)\n- Cross-sample visualization: DESeq2 normalized counts or VST/rlog\n- Within-sample gene comparison: TPM\n\nIf you tell me your goal, such as a specific comparison, a heatmap, or a list of genes you want to report, I can suggest the exact workflow.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 41,
+  "output_tokens": 1072,
+  "seconds": 5.8,
+  "id": "13",
+  "subdomain": "RNA-seq",
+  "difficulty": "2",
+  "truncated": false
+}

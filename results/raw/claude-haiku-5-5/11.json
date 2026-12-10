@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "question": "I have an RNA-seq experiment with 3 replicates per condition across two timepoints. Which differential expression method should I use?",
+  "answer": "For a design like this, I'd use **DESeq2** or **edgeR**. Both use negative binomial models, which handle count overdispersion well, and both perform well with small replicate numbers like n = 3. limma-voom is also a solid choice. Which one you pick matters less than specifying the design correctly.\n\n**Model the design explicitly.** With two factors (condition and timepoint), a single contrast isn't enough. In DESeq2, for example:\n\n```r\ndesign = ~ timepoint + condition + timepoint:condition\n```\n\nor, more simply, `~ group` with a combined factor, and then extract specific contrasts:\n\n- **Condition effect at each timepoint:** the simple effect of condition at T1 and at T2.\n- **Interaction:** whether the condition effect differs between timepoints. Test this with a likelihood ratio test (`test = \"LRT\"` in DESeq2, or `glmLRT`/`glmQLFTest` in edgeR).\n\nThe interaction is often the biological question when you have two timepoints, so be clear about which comparison answers your hypothesis.\n\n**Other considerations:**\n\n- **Paired or repeated-measures samples:** If the same individuals or cultures were sampled at both timepoints, include subject/batch as a blocking term (e.g., `~ subject + timepoint + condition`).\n- **Batch effects:** Include known batches (sequencing run, extraction date) in the design.\n- **Low power with n = 3:** Expect limited power, especially for subtle changes. Filter low-count genes (e.g., keep genes with \u226510 counts across a minimum number of samples) to improve power and reduce noise. Pre-specify your thresholds rather than tuning them after seeing results.\n- **Quality checks:** Look at sample correlation heatmaps and PCA before testing. Outliers are common with n = 3, and one bad replicate can dominate results.\n- **Effect size:** Use shrinkage estimators (e.g., `lfcShrink` with `apeglm` or `ashr` in DESeq2) for more reliable fold-change estimates, especially for ranking genes.\n- **Don't** run t-tests on normalized counts or log-CPMs without a count-based model unless you have a specific reason. Count models are generally better calibrated at low replication.\n\nIf you tell me whether the timepoints are paired, whether you have batches, and what the biological question is (e.g., \"what changes over time\" vs. \"how does treatment differ\"), I can suggest a more specific design formula and contrasts.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 48,
+  "output_tokens": 1122,
+  "seconds": 6.6,
+  "id": "11",
+  "subdomain": "RNA-seq",
+  "difficulty": "3",
+  "truncated": false
+}

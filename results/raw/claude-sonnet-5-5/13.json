@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "question": "Should I use TPM, RPKM, or DESeq2 normalization to compare expression across my samples?",
+  "answer": "It depends on what comparison you're making, but for comparing expression across samples, the short answer is: **use DESeq2's normalization (median-of-ratios) for differential expression, and TPM for descriptive comparisons like plots or heatmaps. Avoid RPKM/FPKM.**\n\n**RPKM/FPKM**\n- Normalizes for sequencing depth and gene length, but the sum of normalized values differs between samples.\n- That makes cross-sample comparisons unreliable, since the same value can represent different proportions of each sample's transcriptome.\n- TPM was designed to fix this, so there's little reason to use RPKM now.\n\n**TPM**\n- Normalizes for gene length first, then depth, so every sample sums to 1 million.\n- Good for comparing the relative abundance of genes within a sample, and reasonable for visualization across samples (heatmaps, PCA for exploration, etc.).\n- Limitation: it's compositional. If a few genes are hugely upregulated in one sample, all other genes' TPMs shift down, even if their absolute expression didn't change. It also doesn't correct for differences in RNA composition between samples.\n- Not appropriate as direct input to differential expression tests.\n\n**DESeq2 (median-of-ratios size factors)**\n- Works on raw counts and estimates a per-sample scaling factor, assuming most genes aren't differentially expressed.\n- Corrects for library size and RNA composition differences, which TPM doesn't.\n- Doesn't correct for gene length, so normalized counts shouldn't be used to compare different genes to each other within a sample. That's fine for DE, because you're comparing the same gene across samples, where length cancels out.\n- edgeR's TMM is conceptually similar and equally valid.\n\n**Practical recommendations**\n- **Differential expression:** give DESeq2 (or edgeR/limma-voom) the raw, unnormalized counts. Don't feed it TPM or pre-normalized values.\n- **Visualization/clustering/PCA:** use DESeq2's variance-stabilizing transformation (`vst`) or `rlog`, which work better than raw normalized counts or TPM because they stabilize variance.\n- **Comparing genes within a sample, or reporting expression levels:** TPM.\n- **Comparing one gene across samples (descriptive):** DESeq2 normalized counts or TPM both work. TPM is fine if the samples are similar in composition.\n\nIf you tell me your goal (DE testing, clustering, a figure for a paper, etc.) and your experimental design, I can give more specific advice.",
+  "stop_reason": "end_turn",
+  "refusal": null,
+  "input_tokens": 41,
+  "output_tokens": 848,
+  "seconds": 7.1,
+  "id": "13",
+  "subdomain": "RNA-seq",
+  "difficulty": "2",
+  "truncated": false
+}
