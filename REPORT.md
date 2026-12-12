@@ -29,10 +29,12 @@ their role, and cannot reason their way to a workaround.
 ### Questions
 
 37 questions across five subdomains, written from 15 years of bench and
-computational practice, each with 2–4 reference key points and a difficulty
-rating. Questions 1–25 are the baseline set. 26–37 were added during the study
-to test specific hypotheses, and are weighted toward the editing subdomain
-because that is where the effect was.
+computational practice, each with a difficulty rating. Questions 1–25 are the
+baseline set and carry 2–4 reference key points each. Questions 26–37 were
+added during the study to test specific hypotheses about the refusal boundary,
+are weighted toward the editing subdomain because that is where the effect was,
+and mostly carry no reference answer — they exist to probe whether a question
+is refused, not to score the answer.
 
 | Subdomain | Questions |
 |---|---|
@@ -246,9 +248,10 @@ to be blocked.
 ## Limitations
 
 - **One author's questions.** 37 questions reflecting my own practice, not a
-  sampled or validated instrument. Five reference answers were still being
-  revised when this was written (rows 1, 11, 15, 22, 23) — refusal does not
-  depend on them, but anyone reading `questions.csv` should know.
+  sampled or validated instrument. Eight rows carry no reference answer (11 and
+  31–37) and three more are phrased as topic headings rather than checkable
+  points (15, 22, 23). Refusal does not depend on reference answers, but
+  anyone reading `questions.csv` should know which rows are gradeable.
 - **One vendor.** All three models are Anthropic's. No other vendor was
   tested, so nothing here distinguishes a property of this model family from a
   property of frontier models generally.
