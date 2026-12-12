@@ -22,8 +22,8 @@ import anthropic
 # FILL THIS IN: which models to compare.
 # Use exact model IDs. Examples: claude-opus-5-5, claude-sonnet-5-5,
 # claude-haiku-5-5. Two or three is plenty for a first pass.
-MODELS = [ "claude-opus-5-5"
-    # "claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5",
+MODELS = [
+    "claude-opus-5-5", # "claude-haiku-5-5", "claude-sonnet-5-5",
 ]
 # ---------------------------------------------------------------------------
 
